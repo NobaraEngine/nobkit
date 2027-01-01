@@ -1,0 +1,10 @@
+<NobaraModule format="1">
+  <Id>example.bell</Id>
+  <ShortName>Bell</ShortName>
+  <Version>1.0.0</Version>
+  <Level>game</Level>
+  <Side>both</Side>
+  <Dependencies>
+    <Module id="nobara.event" version="^1.0" />
+  </Dependencies>
+</NobaraModule>
