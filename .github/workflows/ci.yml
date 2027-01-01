@@ -1,0 +1,102 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Checks the repository against the current engine on demand.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# The repository and the engine are cloned side by side: nobkit/ and nobara/.
+defaults:
+  run:
+    working-directory: nobkit
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nobkit
+      - uses: ./nobkit/.github/actions/clone-engine
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: nobkit/global.json
+      - run: dotnet pack tools/Nobara.Sdk -c Release -o artifacts/packages --nologo
+        working-directory: nobara
+      # Writes the module maps and fails when NobKit.slnx is out of date.
+      - run: dotnet run --project ../nobara/tools/Nobara.Cli -- generate --check
+      - run: dotnet build NobKit.slnx --nologo
+      # The runner has neither an OpenGL 4.6 driver nor an audio output.
+      - run: dotnet test NobKit.slnx --nologo --filter "Category!=GPU&Category!=Audio"
+
+  module-sheets:
+    name: Module sheets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nobkit
+      - uses: ./nobkit/.github/actions/clone-engine
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: nobkit/global.json
+      # Fails when a section generated from module.nobara is out of date.
+      - run: dotnet run --project ../nobara/tools/Nobara.Cli -- docs --check
+
+  headers:
+    name: License headers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nobkit
+      - uses: ./nobkit/.github/actions/clone-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python ../nobara/.github/scripts/check_headers.py --root .
+
+  terms:
+    name: Forbidden terms
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nobkit
+      - uses: ./nobkit/.github/actions/clone-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python ../nobara/.github/scripts/check_terms.py --root .
+
+  markdown:
+    name: Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: nobkit
+      - uses: ./nobkit/.github/actions/clone-engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Same version as the CI of the engine.
+      - run: npx --yes markdownlint-cli2@0.18.1 README.md AGENTS.md "src/*/README.md"
+      - run: python ../nobara/.github/scripts/check_links.py --root .
