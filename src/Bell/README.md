@@ -7,5 +7,8 @@ Proof that a module builds and runs its tests against the engine.
 <!-- nobara:generated:begin dependencies -->
 | Module | Versions | Kind |
 | --- | --- | --- |
-| `nobara.event` | `^1.0` | Required |
+| `nobara.event` | `^9.0` | Required |
 <!-- nobara:generated:end -->
+# Second title
+
+example-refused-term
