@@ -9,5 +9,3 @@ Proof that a module builds and runs its tests against the engine.
 | --- | --- | --- |
 | `nobara.event` | `^1.0` | Required |
 <!-- nobara:generated:end -->
-
-See [this page](missing.md).

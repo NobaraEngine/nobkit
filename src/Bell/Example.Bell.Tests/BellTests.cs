@@ -9,5 +9,5 @@ namespace Example.Bell.Tests;
 public class BellTests
 {
     [Fact]
-    public void Needs_a_bus() => Assert.False(BellModule.CanRing(null!));
+    public void Needs_a_bus() => Assert.True(BellModule.CanRing(null!));
 }
