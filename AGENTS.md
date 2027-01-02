@@ -2,7 +2,7 @@
 
 This file applies to every coding agent that changes this repository. The
 repository builds against [the Nobara engine](https://github.com/NobaraEngine/nobara.engine),
-whose [documentation guide](https://github.com/NobaraEngine/nobara.engine/blob/main/docs/contributing/documentation.md)
+whose [documentation guide](https://github.com/NobaraEngine/docs/blob/main/contributing/documentation.md)
 applies here too.
 
 ## Git
@@ -45,7 +45,7 @@ applies here too.
 - A change is complete when it has code, tests, and documentation. Do not
   document what is not implemented; list it under *Known limitations*
   instead.
-- Add every new domain term to the glossary of the engine, in a pull request
+- Add every new domain term to the glossary of the documentation, in a pull request
   there. Code excerpts in guides come from compiled sample files.
 - End each task by listing the documentation files changed, or why none was.
 
