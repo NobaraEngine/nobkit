@@ -1,0 +1,24 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+name: Clone the engine
+description: Clones the Nobara engine next to this repository, where repository.nobara expects it.
+
+inputs:
+  ref:
+    description: Branch, tag, or commit of the engine. This default is the only place that sets it.
+    default: main
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: NobaraEngine/nobara.engine
+        ref: ${{ inputs.ref }}
+        path: nobara
+    - name: Show the commit of the engine
+      shell: bash
+      run: |
+        git -C nobara log -1 --format='Engine: %H %s'

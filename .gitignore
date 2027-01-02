@@ -1,0 +1,24 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.binlog
+
+# Packages
+*.nupkg
+*.snupkg
+
+# Test results
+[Tt]est[Rr]esult*/
+*.trx
+
+# Editors and machine files
+.vs/
+.idea/
+*.user
+.DS_Store
+Thumbs.db
+
+# Local settings of coding agents
+.claude/
+CLAUDE.local.md
